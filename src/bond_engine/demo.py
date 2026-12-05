@@ -129,7 +129,8 @@ def run_demo(sample_path: Path = _DEFAULT_SAMPLE_PATH, batch_n: int = 100_000) -
         modified_duration=first_mod_dur,
         delta_yield=0.005,
     )
-    assert el.bond_response is not None
+    if el.bond_response is None:
+        raise RuntimeError("Expected bond_response from duration-linked elasticity demo")
     print(
         f"Elasticity Demo: E={el.elasticity:.3f} (SE={el.standard_error:.3f}, "
         f"95% CI=[{el.ci_95_low:.3f}, {el.ci_95_high:.3f}], R2={el.r_squared:.3f}, "

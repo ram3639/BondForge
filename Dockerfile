@@ -19,6 +19,11 @@ COPY src ./src
 COPY tests ./tests
 COPY benchmarks ./benchmarks
 
+RUN useradd --create-home --shell /bin/bash appuser \
+    && chown -R appuser:appuser /app
+
+USER appuser
+
 EXPOSE 8000
 
 CMD ["python", "-m", "bond_engine.demo"]

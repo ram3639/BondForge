@@ -18,6 +18,7 @@ from bond_engine.daycount import DECIMAL_CONTEXT, DayCountConvention, normalize_
 
 _ALLOWED_FREQUENCIES = frozenset({1, 2, 4, 12})
 _AMORT_SUM_TOLERANCE = Decimal("1e-9")
+_MAX_BOND_HORIZON_DAYS = 366 * 200  # Allow up to 200-year bonds while preventing schedule DoS
 
 
 def _parse_pure_date(value: Any) -> date:
@@ -69,8 +70,22 @@ def _parse_bdc(value: Any) -> BusinessDayConvention:
     return normalize_business_day_convention(value)
 
 
+def _parse_finite_float(value: Any) -> float:
+    """Parse a finite float, rejecting booleans and NaN/Infinity."""
+    if isinstance(value, bool):
+        raise ValueError("Boolean is not a valid float")
+    try:
+        num = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid float value: {value!r}") from exc
+    if not math.isfinite(num):
+        raise ValueError("Non-finite float (NaN or Infinity) is not allowed")
+    return num
+
+
 PureDate = Annotated[date, BeforeValidator(_parse_pure_date)]
 FiniteDecimal = Annotated[Decimal, BeforeValidator(_parse_finite_decimal)]
+FiniteFloat = Annotated[float, BeforeValidator(_parse_finite_float)]
 DayCountField = Annotated[DayCountConvention, BeforeValidator(_parse_day_count)]
 BusinessDayField = Annotated[BusinessDayConvention, BeforeValidator(_parse_bdc)]
 
@@ -151,12 +166,15 @@ class BondTermSheet(BaseModel):
     def _validate_cross_fields(self) -> BondTermSheet:
         if self.maturity_date <= self.issue_date:
             raise ValueError("maturity_date must be strictly after issue_date")
+        if (self.maturity_date - self.issue_date).days > _MAX_BOND_HORIZON_DAYS:
+            raise ValueError("Bond maturity horizon cannot exceed 200 years")
 
-        if self.first_coupon_date is not None:
-            if not (self.issue_date < self.first_coupon_date <= self.maturity_date):
-                raise ValueError(
-                    "first_coupon_date must satisfy issue_date < first_coupon_date <= maturity_date"
-                )
+        if self.first_coupon_date is not None and not (
+            self.issue_date < self.first_coupon_date <= self.maturity_date
+        ):
+            raise ValueError(
+                "first_coupon_date must satisfy issue_date < first_coupon_date <= maturity_date"
+            )
 
         if self.redemption_value is None:
             object.__setattr__(self, "redemption_value", self.face_value)
@@ -195,7 +213,8 @@ class BondTermSheet(BaseModel):
     @property
     def effective_redemption_value(self) -> Decimal:
         """Return redemption_value (guaranteed non-None after validation)."""
-        assert self.redemption_value is not None
+        if self.redemption_value is None:
+            raise ValueError("redemption_value is not initialized")
         return self.redemption_value
 
 

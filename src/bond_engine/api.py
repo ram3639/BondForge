@@ -21,6 +21,7 @@ from bond_engine.models import (
     ElasticityObservation,
     ElasticityReport,
     FiniteDecimal,
+    FiniteFloat,
     PricingResult,
     PureDate,
     RiskMetrics,
@@ -49,6 +50,15 @@ app = FastAPI(
 async def _value_error_handler(_request: Request, exc: ValueError) -> JSONResponse:
     """Convert domain validation ValueErrors into structured HTTP 422 responses."""
     return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+
+@app.exception_handler(ArithmeticError)
+async def _arithmetic_error_handler(_request: Request, _exc: ArithmeticError) -> JSONResponse:
+    """Convert numeric overflow/invalid-operation errors into HTTP 422 without leaking traces."""
+    return JSONResponse(
+        status_code=422,
+        content={"detail": "Numeric input out of supported computational range"},
+    )
 
 
 class HealthResponse(BaseModel):
@@ -165,14 +175,14 @@ class ElasticityRequest(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    observations: list[ElasticityObservation] | None = None
-    synthetic_seed: int | None = None
+    observations: list[ElasticityObservation] | None = Field(default=None, max_length=50_000)
+    synthetic_seed: int | None = Field(default=None, ge=0)
     synthetic_n: int = Field(default=20, ge=3, le=10_000)
-    target_price: float | None = None
+    target_price: FiniteFloat | None = None
     exclude_outliers: bool = False
-    modified_duration: float | None = None
-    delta_yield: float | None = None
-    convexity: float = 0.0
+    modified_duration: FiniteFloat | None = None
+    delta_yield: FiniteFloat | None = None
+    convexity: FiniteFloat = 0.0
 
 
 @app.get("/health", response_model=HealthResponse)

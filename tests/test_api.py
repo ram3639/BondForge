@@ -237,6 +237,31 @@ def test_invalid_inputs_return_422_i12() -> None:
     )
     assert r4.status_code == 422
 
+    # Excessive maturity horizon (>200y) rejected
+    r5 = client.post(
+        "/v1/schedule",
+        json={**_SAMPLE_SHEET, "issue_date": "1900-01-15", "maturity_date": "2500-01-15"},
+    )
+    assert r5.status_code == 422
+
+    # Extreme overflow yield returns clean 422, not 500
+    r6 = client.post(
+        "/v1/price",
+        json={
+            "term_sheet": _SAMPLE_SHEET,
+            "yield_to_maturity": "1e500000000",
+            "settlement_date": "2024-01-15",
+        },
+    )
+    assert r6.status_code == 422
+
+    # Boolean/NaN elasticity fields rejected cleanly with 422
+    r7 = client.post(
+        "/v1/elasticity",
+        json={"synthetic_seed": 42, "target_price": True},
+    )
+    assert r7.status_code == 422
+
 
 def test_post_price_local_p95_latency_under_20ms() -> None:
     payload = {
