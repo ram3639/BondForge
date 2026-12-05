@@ -1,0 +1,105 @@
+[
+  {
+    "name": "3Y Textbook Annual 10%",
+    "term_sheet": {
+      "isin": "SAMPLE-3Y-10PCT",
+      "face_value": "100",
+      "coupon_rate": "0.10",
+      "coupon_frequency": 1,
+      "issue_date": "2024-01-15",
+      "maturity_date": "2027-01-15",
+      "day_count": "ACT/ACT ICMA",
+      "business_day_convention": "NONE",
+      "end_of_month": false
+    },
+    "yield_to_maturity": "0.08",
+    "settlement_date": "2024-01-15"
+  },
+  {
+    "name": "5Y Corporate Semi-Annual 6.5%",
+    "term_sheet": {
+      "isin": "SAMPLE-5Y-CORP",
+      "face_value": "1000",
+      "coupon_rate": "0.065",
+      "coupon_frequency": 2,
+      "issue_date": "2024-02-15",
+      "maturity_date": "2029-02-15",
+      "day_count": "30/360 US",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "end_of_month": false,
+      "holidays": ["2025-02-17", "2026-02-16"]
+    },
+    "yield_to_maturity": "0.0725",
+    "settlement_date": "2024-05-20"
+  },
+  {
+    "name": "10Y Sovereign Quarterly EOM 4.75%",
+    "term_sheet": {
+      "isin": "SAMPLE-10Y-EOM",
+      "face_value": "100",
+      "coupon_rate": "0.0475",
+      "coupon_frequency": 4,
+      "issue_date": "2024-02-29",
+      "maturity_date": "2034-02-28",
+      "day_count": "ACT/ACT ISDA",
+      "business_day_convention": "FOLLOWING",
+      "end_of_month": true
+    },
+    "yield_to_maturity": "0.045",
+    "settlement_date": "2024-08-31"
+  },
+  {
+    "name": "5Y Zero-Coupon Note",
+    "term_sheet": {
+      "isin": "SAMPLE-5Y-ZERO",
+      "face_value": "100",
+      "coupon_rate": "0",
+      "coupon_frequency": 2,
+      "issue_date": "2024-01-01",
+      "maturity_date": "2029-01-01",
+      "day_count": "ACT/365F",
+      "business_day_convention": "NONE",
+      "end_of_month": false
+    },
+    "yield_to_maturity": "0.055",
+    "settlement_date": "2024-07-01"
+  },
+  {
+    "name": "3Y Amortizing Semi-Annual 7.5%",
+    "term_sheet": {
+      "isin": "SAMPLE-3Y-AMORT",
+      "face_value": "1000",
+      "coupon_rate": "0.075",
+      "coupon_frequency": 2,
+      "issue_date": "2024-01-15",
+      "maturity_date": "2027-01-15",
+      "day_count": "30/360 US",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "end_of_month": false,
+      "amortization": [
+        {"date": "2025-01-15", "principal_fraction": "0.25"},
+        {"date": "2026-01-15", "principal_fraction": "0.25"},
+        {"date": "2027-01-15", "principal_fraction": "0.50"}
+      ]
+    },
+    "yield_to_maturity": "0.068",
+    "settlement_date": "2024-07-15"
+  },
+  {
+    "name": "4Y Monthly Short-Stub 5.5%",
+    "term_sheet": {
+      "isin": "SAMPLE-4Y-STUB",
+      "face_value": "100",
+      "coupon_rate": "0.055",
+      "coupon_frequency": 12,
+      "issue_date": "2024-03-05",
+      "first_coupon_date": "2024-04-15",
+      "maturity_date": "2028-03-15",
+      "day_count": "ACT/360",
+      "business_day_convention": "PRECEDING",
+      "end_of_month": false
+    },
+    "yield_to_maturity": "0.052",
+    "settlement_date": "2024-06-01"
+  }
+]
