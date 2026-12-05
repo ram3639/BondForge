@@ -4,7 +4,7 @@
 - **Candidate Name**: Tirlangi Ram Mohan Rao
 - **Institution & Roll Identifier**: VIT-AP University | 23BCE9944
 - **GitHub Repository Link**: https://github.com/ram3639/BondForge
-- **Target Commit Hash**: Submitted on `main` (recorded at freeze)
+- **Target Commit Hash**: `e82076b49c9a131df1f142927354681abb1a62ec` (code freeze; this commit adds SHA to docs)
 
 ## 1. Problem Definition
 Build a deterministic, high-throughput bond pricing engine taking a bond term sheet and market data to output cash-flow schedules, accrued interest, clean/dirty prices, yields, risk metrics, zero-curve valuations/Z-spreads, vectorized batch prices, and price elasticity of demand under standard market conventions.
